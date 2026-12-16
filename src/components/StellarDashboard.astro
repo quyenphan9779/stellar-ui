@@ -1,0 +1,628 @@
+---
+import AvatarPortrait from './AvatarPortrait.astro';
+import FloatingDials from './FloatingDials.astro';
+import ModularModal from './ModularModal.astro';
+
+const navItems = [
+  { id: 'all', label: 'All Components', icon: 'grid' },
+  { id: 'buttons', label: 'Buttons', icon: 'pointer' },
+  { id: 'menus', label: 'Menus', icon: 'menu' },
+  { id: 'cards', label: 'Cards', icon: 'cards' },
+  { id: 'icons', label: 'Icons', icon: 'icons' },
+  { id: 'patterns', label: 'Patterns', icon: 'patterns' },
+  { id: 'backgrounds', label: 'Backgrounds', icon: 'backgrounds' },
+];
+
+const utilityItems = [
+  { id: 'shortcuts', label: 'Keyboard Shortcuts', icon: 'keyboard' },
+  { id: 'settings', label: 'Settings', icon: 'settings' },
+  { id: 'help', label: 'Help center', icon: 'help' },
+];
+
+const notifications = [
+  { name: 'Hola Spine', time: '2m ago', action: 'prepared a report', variant: 'hola' as const },
+  { name: 'Eva Solain', time: '5m ago', action: 'invited you to a chat', variant: 'eva' as const },
+  { name: 'Pierre Ford', time: '15m ago', action: 'invited you to a meeting', variant: 'pierre' as const },
+  { name: 'Steve Ater', time: '1d ago', action: 'invited you to a chat', variant: 'steve' as const },
+];
+---
+
+<section id="product-showcase" class="relative z-10 mx-auto max-w-[1040px] px-4 pb-24 sm:px-8">
+  <div class="relative">
+    <!-- Floating Dials (50% bottom-left & 98 top-right) -->
+    <FloatingDials />
+
+    <!-- Main Glassmorphic Stellar Window -->
+    <div
+      id="stellar-window"
+      data-surface="glass"
+      class="stellar-window glass-speckles relative overflow-hidden rounded-[22px] border border-white/15"
+    >
+      <div class="grid min-h-[680px] grid-cols-1 md:grid-cols-[210px_1fr]">
+        <!-- Left Sidebar -->
+        <aside class="flex flex-col justify-between border-b border-white/[0.08] bg-[#090C1C]/45 p-4 md:border-r md:border-b-0">
+          <div>
+            <!-- Brand Lockup -->
+            <div class="flex items-center gap-2.5 px-2.5 py-2">
+              <span class="flex h-6 w-6 items-center justify-center rounded-md border border-white/20 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.3" />
+                  <rect x="9" y="2" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.3" />
+                  <rect x="2" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.3" />
+                  <rect x="9" y="9" width="5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.3" />
+                </svg>
+              </span>
+              <span class="font-display text-[15px] font-semibold tracking-tight text-white">Stellar</span>
+            </div>
+
+            <!-- Primary Navigation -->
+            <nav aria-label="Component categories" class="mt-5 space-y-1">
+              {navItems.map((item, idx) => (
+                <button
+                  type="button"
+                  data-nav-category={item.id}
+                  class={`sidebar-nav-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[12.5px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70 ${
+                    idx === 0
+                      ? 'sidebar-item-active text-white'
+                      : 'border border-transparent text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'
+                  }`}
+                >
+                  {item.icon === 'grid' && (
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="4" cy="4" r="1.1" fill="currentColor" />
+                      <circle cx="8" cy="4" r="1.1" fill="currentColor" />
+                      <circle cx="12" cy="4" r="1.1" fill="currentColor" />
+                      <circle cx="4" cy="8" r="1.1" fill="currentColor" />
+                      <circle cx="8" cy="8" r="1.1" fill="currentColor" />
+                      <circle cx="12" cy="8" r="1.1" fill="currentColor" />
+                      <circle cx="4" cy="12" r="1.1" fill="currentColor" />
+                      <circle cx="8" cy="12" r="1.1" fill="currentColor" />
+                      <circle cx="12" cy="12" r="1.1" fill="currentColor" />
+                    </svg>
+                  )}
+                  {item.icon === 'pointer' && (
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M5 2.5L12.5 8.5L8.8 9.2L10.3 13L8.7 13.6L7.2 9.8L4.5 12V2.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                  {item.icon === 'menu' && (
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="3" width="11" height="10" rx="2" stroke="currentColor" stroke-width="1.2" />
+                      <path d="M5.5 6.5H10.5M5.5 9.5H8.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {item.icon === 'cards' && (
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="4" width="9" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2" />
+                      <path d="M5.5 2.5H12.5C13.3 2.5 14 3.2 14 4V10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {item.icon === 'icons' && (
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.2" />
+                      <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.2" />
+                    </svg>
+                  )}
+                  {item.icon === 'patterns' && (
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 5.5H13M3 10.5H13M5.5 3V13M10.5 3V13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  {item.icon === 'backgrounds' && (
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="3" width="11" height="10" rx="2" stroke="currentColor" stroke-width="1.2" />
+                      <path d="M4.5 11L7.2 8.2L9.4 10.2L11 8.8L12.5 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                  <span class="truncate">{item.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          <!-- Bottom Utility Navigation -->
+          <div class="mt-8 space-y-1 border-t border-white/[0.06] pt-4 md:mt-0 md:border-t-0 md:pt-0">
+            {utilityItems.map((u) => (
+              <button
+                type="button"
+                data-utility-action={u.id}
+                class="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-[12px] text-slate-400 transition-colors hover:bg-white/[0.04] hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70"
+              >
+                {u.icon === 'keyboard' && (
+                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="2" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M4.5 7H5.5M7.5 7H8.5M10.5 7H11.5M5 9.5H11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                  </svg>
+                )}
+                {u.icon === 'settings' && (
+                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M8 2.5V4M8 12V13.5M2.5 8H4M12 8H13.5M4.1 4.1L5.2 5.2M10.8 10.8L11.9 11.9M11.9 4.1L10.8 5.2M5.2 10.8L4.1 11.9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                  </svg>
+                )}
+                {u.icon === 'help' && (
+                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.2" />
+                    <path d="M6.7 6.3C6.9 5.6 7.4 5.2 8.1 5.2C8.9 5.2 9.5 5.7 9.5 6.4C9.5 7.2 8.7 7.5 8.2 8C8 8.2 8 8.5 8 8.9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    <circle cx="8" cy="11" r="0.7" fill="currentColor" />
+                  </svg>
+                )}
+                <span class="truncate">{u.label}</span>
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        <!-- Main Workspace Canvas -->
+        <div class="flex flex-col p-4 sm:p-5">
+          <!-- Workspace Top Bar: Search + Profile Avatar with Arc -->
+          <div class="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-4">
+            <label class="relative flex w-full max-w-[300px] items-center">
+              <span class="sr-only">Search components</span>
+              <input
+                id="component-search"
+                type="search"
+                placeholder="Search"
+                class="w-full rounded-full border border-white/10 bg-white/[0.04] py-1.5 pr-9 pl-4 text-[12.5px] text-slate-200 placeholder-slate-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors focus:border-blue-400/50 focus:bg-white/[0.07] focus:outline-none"
+              />
+              <svg
+                class="pointer-events-none absolute right-3 h-3.5 w-3.5 text-slate-400"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </label>
+
+            <div class="flex items-center gap-3">
+              <!-- Restore Modular Card button (visible only when hidden) -->
+              <button
+                type="button"
+                id="btn-restore-modular"
+                class="hidden cursor-pointer items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/15 px-3 py-1 text-[11px] font-medium text-blue-200 transition-colors hover:bg-blue-500/25 whitespace-nowrap shrink-0"
+              >
+                Show Featured Card
+              </button>
+
+              <!-- User Profile Avatar with glowing blue arc ring -->
+              <div class="relative flex h-9 w-9 shrink-0 items-center justify-center">
+                <svg class="absolute inset-0 h-full w-full -rotate-45" viewBox="0 0 36 36" aria-hidden="true">
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="16"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.12)"
+                    stroke-width="1.5"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="16"
+                    fill="none"
+                    stroke="#60A5FA"
+                    stroke-width="2"
+                    stroke-dasharray="32 100"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <AvatarPortrait variant="profile" size="md" alt="Designer account avatar" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter & Controls Strip -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <!-- Segmented Control: Glass / Outline / Flat -->
+            <div
+              role="tablist"
+              aria-label="Component surface style"
+              class="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-surface-tab="glass"
+                class="surface-tab cursor-pointer rounded-full border border-white/15 bg-white/[0.12] px-3.5 py-1 text-[11.5px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all whitespace-nowrap shrink-0"
+              >
+                Glass
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-surface-tab="outline"
+                class="surface-tab cursor-pointer rounded-full border border-transparent px-3.5 py-1 text-[11.5px] font-medium text-slate-400 transition-all hover:text-white whitespace-nowrap shrink-0"
+              >
+                Outline
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-surface-tab="flat"
+                class="surface-tab cursor-pointer rounded-full border border-transparent px-3.5 py-1 text-[11.5px] font-medium text-slate-400 transition-all hover:text-white whitespace-nowrap shrink-0"
+              >
+                Flat
+              </button>
+            </div>
+
+            <!-- Dropdowns: Corner Radius & Sort by -->
+            <div class="flex items-center gap-2.5">
+              <!-- Corner Radius Dropdown -->
+              <div class="relative">
+                <button
+                  type="button"
+                  id="btn-radius-menu"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[11.5px] font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] whitespace-nowrap shrink-0"
+                >
+                  <span>Corner Radius: <span id="radius-current" class="tabular-nums">10</span></span>
+                  <svg class="h-3 w-3 text-slate-400" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div
+                  id="radius-dropdown"
+                  role="listbox"
+                  class="absolute right-0 z-30 mt-1.5 hidden w-36 rounded-xl border border-white/15 bg-[#0D1124]/95 p-1 shadow-2xl backdrop-blur-xl"
+                >
+                  {[0, 6, 10, 16, 22].map((r) => (
+                    <button
+                      type="button"
+                      role="option"
+                      data-radius-value={r}
+                      class={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-1.5 text-left text-[11.5px] transition-colors hover:bg-white/10 ${
+                        r === 10 ? 'bg-white/10 text-white' : 'text-slate-300'
+                      }`}
+                    >
+                      <span>{r}px</span>
+                      {r === 10 && <span class="text-[10px] text-blue-400">Default</span>}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Sort by Dropdown -->
+              <div class="relative">
+                <button
+                  type="button"
+                  id="btn-sort-menu"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[11.5px] font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] whitespace-nowrap shrink-0"
+                >
+                  <span id="sort-current">Sort by</span>
+                  <svg class="h-3 w-3 text-slate-400" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <div
+                  id="sort-dropdown"
+                  role="listbox"
+                  class="absolute right-0 z-30 mt-1.5 hidden w-36 rounded-xl border border-white/15 bg-[#0D1124]/95 p-1 shadow-2xl backdrop-blur-xl"
+                >
+                  {['Featured', 'Newest', 'Most Popular'].map((opt) => (
+                    <button
+                      type="button"
+                      role="option"
+                      data-sort-value={opt}
+                      class="flex w-full cursor-pointer items-center rounded-lg px-3 py-1.5 text-left text-[11.5px] text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                      {opt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Column Bento Grid of UI Components -->
+          <div id="bento-grid" class="mt-4 grid grid-cols-1 gap-3.5 lg:grid-cols-3">
+            <!-- COLUMN 1 -->
+            <div class="flex flex-col gap-3.5" data-col="1">
+              <!-- Card 1: Flight Booking Card -->
+              <article
+                class="ui-card bento-item p-4"
+                data-category="cards"
+                data-keywords="flight ca 950 air canada montreal tokyo nonstop booking"
+                data-order="1"
+              >
+                <div class="grid grid-cols-2 gap-3 text-[11px]">
+                  <div class="border-r border-white/10 pr-2.5">
+                    <div class="font-display text-[12px] font-semibold text-white tabular-nums">CA $950</div>
+                    <div class="mt-0.5 text-[10.5px] leading-snug text-slate-400">
+                      Roundtrip per passenger
+                    </div>
+                    <div class="mt-3 flex items-center gap-1.5">
+                      <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-rose-600/90 text-[8px] text-white">
+                        🍁
+                      </span>
+                      <span class="text-[10.5px] font-medium text-slate-200">Air Canada</span>
+                    </div>
+                  </div>
+                  <div class="pl-0.5">
+                    <div class="font-display text-[11.5px] font-semibold leading-snug text-white tabular-nums">
+                      1:15 PM - 4:50 AM
+                    </div>
+                    <div class="mt-1 text-[10.5px] leading-snug text-slate-400">
+                      Montreal (YUL) - Tokyo (NRT)
+                    </div>
+                    <div class="mt-1.5 text-[10px] text-slate-400 tabular-nums">13:35 Nonstop</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2: Reminders Card -->
+              <article
+                class="ui-card bento-item p-4"
+                data-category="cards icons"
+                data-keywords="reminders update icons design system today"
+                data-order="2"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                    <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4.5 6.5C4.5 4.5 6 3 8 3C10 3 11.5 4.5 11.5 6.5V9.5L13 11H3L4.5 9.5V6.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+                      <path d="M6.8 12.8C7.1 13.3 7.5 13.5 8 13.5C8.5 13.5 8.9 13.3 9.2 12.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <div class="flex items-center gap-2 text-[10.5px] text-slate-300">
+                    <span class="font-semibold text-white tabular-nums">1</span>
+                    <span class="text-slate-400">Update icons</span>
+                  </div>
+                </div>
+
+                <h3 class="mt-3.5 font-display text-[13.5px] font-semibold text-white">Reminders</h3>
+                <p class="mt-1 text-[11px] leading-relaxed text-slate-400">
+                  Today: Update icons for design system
+                </p>
+
+                <div class="mt-3.5 h-1 w-6 rounded-full bg-slate-500/70"></div>
+              </article>
+
+              <!-- Card 3: Upvote Community Post Card -->
+              <article
+                class="ui-card bento-item p-4"
+                data-category="menus buttons cards"
+                data-keywords="should i take this course html css pierre upvote"
+                data-order="3"
+              >
+                <div class="flex gap-3">
+                  <!-- Interactive Vote Counter -->
+                  <div class="flex flex-col items-center gap-1 pt-0.5">
+                    <button
+                      type="button"
+                      id="btn-upvote"
+                      aria-label="Upvote post"
+                      class="flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-white/10 bg-white/[0.04] text-slate-300 transition-colors hover:border-blue-400/50 hover:text-white"
+                    >
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M3 7.5L6 4.5L9 7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-downvote"
+                      aria-label="Downvote post"
+                      class="flex h-5 w-5 cursor-pointer items-center justify-center rounded border border-white/10 bg-white/[0.04] text-slate-400 transition-colors hover:border-white/30 hover:text-white"
+                    >
+                      <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                    <span id="vote-count" class="mt-0.5 text-[10.5px] font-medium text-slate-400 tabular-nums">24</span>
+                  </div>
+
+                  <!-- Post Body -->
+                  <div class="min-w-0 flex-1">
+                    <h3 class="truncate font-display text-[12.5px] font-semibold text-white">
+                      Should I take this course or ...
+                    </h3>
+                    <p class="mt-1.5 line-clamp-3 text-[11px] leading-relaxed text-slate-400">
+                      I'm confused whether I should start with HTML and CSS or if this should be my first...
+                    </p>
+                    <div class="mt-3 flex items-center gap-2">
+                      <AvatarPortrait variant="pierre" size="sm" alt="Pierre avatar" />
+                      <span class="truncate text-[10.5px] font-medium text-slate-200">Pierre Ford</span>
+                      <span class="text-[10px] text-slate-500">New</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- COLUMN 2 (Partially framed behind center Modular card on desktop) -->
+            <div class="flex flex-col gap-3.5" data-col="2">
+              <article
+                class="ui-card bento-item flex h-full flex-col justify-between p-4"
+                data-category="backgrounds patterns buttons"
+                data-keywords="3d abstract swirl pattern background travel experience"
+                data-order="4"
+              >
+                <div>
+                  <!-- Abstract 3D Purple-Blue Ribbon Art -->
+                  <div class="relative h-[140px] w-full overflow-hidden rounded-[12px] border border-white/10 bg-[#0A0E24]">
+                    <svg viewBox="0 0 320 180" class="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="swirlGlow" cx="50%" cy="50%" r="60%">
+                          <stop offset="0%" stop-color="#4338CA" stop-opacity="0.65" />
+                          <stop offset="55%" stop-color="#1E1B4B" stop-opacity="0.4" />
+                          <stop offset="100%" stop-color="#090D20" stop-opacity="1" />
+                        </radialGradient>
+                        <linearGradient id="ribbon1" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.92" />
+                          <stop offset="45%" stop-color="#8B5CF6" stop-opacity="0.88" />
+                          <stop offset="100%" stop-color="#312E81" stop-opacity="0.7" />
+                        </linearGradient>
+                        <linearGradient id="ribbon2" x1="100%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.9" />
+                          <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.75" />
+                          <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.85" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="320" height="180" fill="url(#swirlGlow)" />
+                      <path
+                        d="M35 120 C65 30, 145 15, 210 65 C255 100, 290 85, 285 45 C280 140, 210 175, 130 145 C75 125, 45 155, 35 120 Z"
+                        fill="url(#ribbon1)"
+                      />
+                      <path
+                        d="M55 95 C95 40, 170 45, 225 90 C260 118, 285 110, 290 78 C265 135, 190 155, 115 122 C80 106, 62 125, 55 95 Z"
+                        fill="url(#ribbon2)"
+                        opacity="0.78"
+                      />
+                      <ellipse cx="165" cy="88" rx="70" ry="38" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" />
+                    </svg>
+                  </div>
+
+                  <!-- Accent Action Pill + Copy -->
+                  <div class="mt-3.5">
+                    <button
+                      type="button"
+                      data-quick-toast="Opened Spatial Gradient Pattern"
+                      class="cursor-pointer rounded-md bg-blue-500/80 px-3 py-1 text-[10.5px] font-medium text-white shadow-[0_6px_16px_rgba(59,130,246,0.35)] transition-colors hover:bg-blue-400"
+                    >
+                      Preview Kit
+                    </button>
+                    <p class="mt-2.5 text-[11px] leading-relaxed text-slate-400">
+                      Fluid 3D shader meshes and travel card templates crafted for smooth product experiences.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-4 grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-3">
+                  <div class="h-12 rounded-lg border border-white/10 bg-white/[0.03]"></div>
+                  <div class="h-12 rounded-lg border border-white/10 bg-white/[0.05]"></div>
+                  <div class="h-12 rounded-lg border border-white/10 bg-white/[0.03]"></div>
+                </div>
+              </article>
+            </div>
+
+            <!-- COLUMN 3 -->
+            <div class="flex flex-col gap-3.5" data-col="3">
+              <!-- Card 5: Mobbin Reference Card (with working Moon/Sun toggle!) -->
+              <article
+                id="mobbin-card"
+                class="ui-card bento-item p-4"
+                data-category="cards buttons"
+                data-keywords="mobbin mobile web design reference figma framer jiho lim"
+                data-order="5"
+              >
+                <!-- Moon / Sun Theme Toggle -->
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    id="mobbin-dark-btn"
+                    aria-label="Dark preview mode"
+                    class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors"
+                  >
+                    <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M12.8 10.2A5.5 5.5 0 0 1 5.8 3.2A5.5 5.5 0 1 0 12.8 10.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    id="mobbin-light-btn"
+                    aria-label="Light preview mode"
+                    class="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-400 transition-colors hover:text-white"
+                  >
+                    <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.3" />
+                      <path d="M8 2V3.2M8 12.8V14M2 8H3.2M12.8 8H14M3.8 3.8L4.7 4.7M11.3 11.3L12.2 12.2M12.2 3.8L11.3 4.7M4.7 11.3L3.8 12.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                </div>
+
+                <h3 class="mobbin-title mt-3 font-display text-[13.5px] font-semibold text-white">Mobbin</h3>
+                <p class="mobbin-sub mt-0.5 text-[11px] text-slate-400">Mobile &amp; web design reference</p>
+
+                <p class="mobbin-desc mt-3 text-[11px] leading-[1.55] text-slate-300/90">
+                  Built with the latest Figma and Framer features, the meticulously crafted, fully customisable components will turbocharge your design workflow, ensuring seamless consistency and efficiency in all your projects.
+                </p>
+
+                <div class="mobbin-divider mt-3.5 flex items-center gap-2 border-t border-white/10 pt-3">
+                  <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/15 text-[10px] font-semibold text-white">
+                    J
+                  </span>
+                  <span class="mobbin-author truncate text-[10.5px] text-slate-300">
+                    Jiho Lim, Creator of Mobbin
+                  </span>
+                </div>
+              </article>
+
+              <!-- Card 6: Notifications Feed Card -->
+              <article
+                class="ui-card bento-item p-4"
+                data-category="menus cards"
+                data-keywords="notifications hola spine eva solain pierre ford steve ater chat report meeting"
+                data-order="6"
+              >
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-[12.5px] font-semibold text-white">Notifications</h3>
+                  <div class="flex items-center gap-1.5 text-slate-400">
+                    <button
+                      type="button"
+                      data-quick-toast="Notification inbox selected"
+                      aria-label="Inbox"
+                      class="cursor-pointer rounded p-0.5 hover:text-white"
+                    >
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 7.5L8 3.5L13 7.5V12.5H3V7.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      data-quick-toast="Filtered unread notifications"
+                      aria-label="Filter notifications"
+                      class="cursor-pointer rounded p-0.5 hover:text-white"
+                    >
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 4.5H13M5 8H11M7 11.5H9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                      </svg>
+                    </button>
+                    <AvatarPortrait variant="profile" size="sm" alt="Filter by member" />
+                  </div>
+                </div>
+
+                <div class="mt-3 space-y-2">
+                  {notifications.map((n) => (
+                    <div class="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-2 transition-colors hover:border-white/15 hover:bg-white/[0.06]">
+                      <AvatarPortrait variant={n.variant} size="sm" alt={n.name} />
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="truncate text-[11px] font-medium text-slate-100">{n.name}</span>
+                          <span class="shrink-0 text-[9.5px] text-slate-400 tabular-nums">{n.time}</span>
+                        </div>
+                        <div class="truncate text-[10px] text-slate-400">{n.action}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Empty Search State (hidden by default) -->
+          <div id="empty-search-state" class="mt-8 hidden rounded-xl border border-white/10 bg-white/[0.03] p-8 text-center">
+            <p class="font-display text-sm font-medium text-slate-200">No components match your filter</p>
+            <p class="mt-1 text-xs text-slate-400">Try clearing the search term or switching back to All Components.</p>
+            <button
+              type="button"
+              id="btn-reset-filters"
+              class="mt-4 cursor-pointer rounded-full border border-white/15 bg-white/[0.08] px-4 py-1.5 text-xs font-medium text-white hover:bg-white/[0.14]"
+            >
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Floating Glass Card ("Modular Design Systems") -->
+    <ModularModal />
+  </div>
+</section>

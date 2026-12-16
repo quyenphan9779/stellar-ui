@@ -1,0 +1,147 @@
+---
+// Interactive modals for Hero/Navbar actions (Free Trial / Sign up / Log in, Course Curriculum, Changelog)
+---
+
+<div
+  id="modal-backdrop"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+>
+  <div class="modular-glass-card relative w-full max-w-md rounded-2xl p-6 text-left">
+    <button
+      type="button"
+      id="modal-close-btn"
+      aria-label="Close modal"
+      class="absolute top-4 right-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-slate-300 transition-colors hover:bg-white/15 hover:text-white"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <!-- Trial / Sign Up -->
+    <div id="modal-content-trial" class="hidden">
+      <p class="text-[11.5px] font-medium text-blue-300">Stellar UI Kit · 14-Day Trial</p>
+      <h3 id="modal-title" class="mt-1 font-display text-xl font-semibold text-white">Start your free trial</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-300">
+        Get full access to all glassmorphic Astro, Tailwind, and Figma components with zero commitment.
+      </p>
+      <form id="trial-form" class="mt-5 space-y-3" novalidate>
+        <div>
+          <label for="trial-email" class="block text-xs font-medium text-slate-300">Work email</label>
+          <input
+            id="trial-email"
+            type="email"
+            required
+            placeholder="you@studio.com"
+            class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
+          />
+          <p id="trial-error" class="mt-1 hidden text-xs text-rose-400">Please enter a valid email address.</p>
+        </div>
+        <button
+          type="submit"
+          class="cta-glass-btn w-full cursor-pointer rounded-xl py-2.5 text-xs font-semibold tracking-wider text-white uppercase"
+        >
+          Activate Free Trial
+        </button>
+      </form>
+      <div id="trial-success" class="mt-4 hidden rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-sm text-emerald-200">
+        Trial link sent. Check your inbox to download the Stellar Figma &amp; Astro starter kit.
+      </div>
+    </div>
+
+    <!-- Log In -->
+    <div id="modal-content-login" class="hidden">
+      <p class="text-[11.5px] font-medium text-blue-300">Stellar Account</p>
+      <h3 class="mt-1 font-display text-xl font-semibold text-white">Log in to Stellar</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-300">
+        Access your saved component libraries and design tokens.
+      </p>
+      <form id="login-form" class="mt-5 space-y-3" novalidate>
+        <div>
+          <label for="login-email" class="block text-xs font-medium text-slate-300">Email</label>
+          <input
+            id="login-email"
+            type="email"
+            required
+            placeholder="you@studio.com"
+            class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-medium text-slate-300">Password</label>
+          <input
+            id="login-password"
+            type="password"
+            required
+            placeholder="••••••••"
+            class="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-blue-400 focus:outline-none"
+          />
+        </div>
+        <p id="login-error" class="hidden text-xs text-rose-400">Enter a valid email and password (min 6 chars).</p>
+        <button
+          type="submit"
+          class="cta-glass-btn w-full cursor-pointer rounded-xl py-2.5 text-xs font-semibold tracking-wider text-white uppercase"
+        >
+          Sign In
+        </button>
+      </form>
+    </div>
+
+    <!-- Course Curriculum -->
+    <div id="modal-content-course" class="hidden">
+      <p class="text-[11.5px] font-medium text-blue-300">Design Systems Curriculum</p>
+      <h3 class="mt-1 font-display text-xl font-semibold text-white">Modular Design Systems</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-300">
+        Four structured lessons covering tokens, glass elevation layers, and component variants.
+      </p>
+      <ul class="mt-4 space-y-2 text-xs text-slate-200">
+        <li class="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2">
+          <span>01. Surface Tokens &amp; Specular Borders</span>
+          <span class="text-slate-400 tabular-nums">12m</span>
+        </li>
+        <li class="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2">
+          <span>02. Responsive Bento Grid Architecture</span>
+          <span class="text-slate-400 tabular-nums">18m</span>
+        </li>
+        <li class="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2">
+          <span>03. Interactive Dials &amp; Micro-states</span>
+          <span class="text-slate-400 tabular-nums">15m</span>
+        </li>
+        <li class="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2">
+          <span>04. Exporting from Figma to Astro</span>
+          <span class="text-slate-400 tabular-nums">20m</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Changelog -->
+    <div id="modal-content-changelog" class="hidden">
+      <p class="text-[11.5px] font-medium text-blue-300">Release Highlights</p>
+      <h3 class="mt-1 font-display text-xl font-semibold text-white">New Components</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-300">
+        Added glassmorphic dials, multi-theme reference cards, Skyscape travel UI kit, and dynamic corner-radius presets.
+      </p>
+      <div class="mt-4 space-y-2 text-xs text-slate-300">
+        <div class="rounded-lg border border-white/10 bg-white/[0.04] p-3">
+          <div class="font-medium text-white">Radial Telemetry Dials</div>
+          <div class="mt-0.5 text-slate-400">Precision SVG tick marks with active arc indicators.</div>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-white/[0.04] p-3">
+          <div class="font-medium text-white">Skyscape Booking Template</div>
+          <div class="mt-0.5 text-slate-400">Complete filter sidebar, search bar, and flight cards.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Subtle Feedback Toast -->
+<div
+  id="ui-toast"
+  class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-2 rounded-full border border-white/15 bg-[#0E1326]/95 px-4 py-2 text-xs font-medium text-slate-100 opacity-0 shadow-xl backdrop-blur-md transition-all duration-200"
+  role="status"
+  aria-live="polite"
+></div>

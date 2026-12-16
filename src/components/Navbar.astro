@@ -1,0 +1,62 @@
+---
+// Top navigation bar matching the Figma template: Stellar wordmark + Product, Pricing, Changelog + Log in / Sign up
+import BrandMark from './BrandMark.astro';
+---
+
+<nav
+  aria-label="Primary navigation"
+  class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#03040A]/80 backdrop-blur-xl"
+>
+  <div class="mx-auto flex h-14 max-w-[1160px] items-center justify-between gap-6 px-4 sm:px-8">
+    <!-- Left: Brand + Primary Links -->
+    <div class="flex items-center gap-8">
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 text-[14px] font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-md"
+      >
+        <BrandMark class="h-[18px] w-[18px] text-white" />
+        <span class="font-display">Stellar</span>
+      </a>
+
+      <div class="hidden items-center gap-6 md:flex">
+        <a
+          href="#product-showcase"
+          class="text-[13px] font-medium text-slate-300 transition-colors hover:text-white whitespace-nowrap shrink-0"
+        >
+          Product
+        </a>
+        <a
+          href="#canvas-showcase"
+          class="text-[13px] font-medium text-slate-300 transition-colors hover:text-white whitespace-nowrap shrink-0"
+        >
+          Pricing
+        </a>
+        <button
+          type="button"
+          id="nav-changelog-btn"
+          class="cursor-pointer text-[13px] font-medium text-slate-300 transition-colors hover:text-white whitespace-nowrap shrink-0"
+        >
+          Changelog
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Log in + Sign up -->
+    <div class="flex items-center gap-4 shrink-0">
+      <button
+        type="button"
+        id="nav-login-btn"
+        class="cursor-pointer text-[13px] font-medium text-slate-300 transition-colors hover:text-white whitespace-nowrap shrink-0"
+      >
+        Log in
+      </button>
+      <button
+        type="button"
+        id="nav-signup-btn"
+        class="cursor-pointer rounded-lg border border-white/20 bg-white/[0.06] px-3.5 py-1.5 text-[12.5px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all hover:border-white/35 hover:bg-white/[0.12] whitespace-nowrap shrink-0"
+      >
+        Sign up
+      </button>
+    </div>
+  </div>
+</nav>

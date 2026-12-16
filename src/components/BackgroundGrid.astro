@@ -1,0 +1,48 @@
+---
+// Subtle symmetric geometric wireframe lines and radial atmospheric glow matching the Figma hero backdrop
+---
+
+<div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+  <!-- Top ambient indigo/cobalt glow -->
+  <div
+    class="absolute left-1/2 top-[18%] h-[640px] w-[960px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 blur-[120px]"
+    style="background: radial-gradient(circle, rgba(45, 76, 158, 0.36) 0%, rgba(17, 24, 58, 0.16) 45%, transparent 72%);"
+  ></div>
+
+  <!-- Secondary behind-dashboard soft glow -->
+  <div
+    class="absolute left-1/2 top-[62%] h-[520px] w-[880px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[130px]"
+    style="background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(15, 23, 42, 0.08) 55%, transparent 75%);"
+  ></div>
+
+  <!-- Architectural geometric lines -->
+  <svg
+    class="absolute inset-0 h-full w-full opacity-[0.14]"
+    viewBox="0 0 1440 1200"
+    fill="none"
+    preserveAspectRatio="xMidYMin slice"
+  >
+    <defs>
+      <linearGradient id="lineFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.45" />
+        <stop offset="65%" stop-color="#64748B" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#334155" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- Left framing lines -->
+    <path d="M230 0 V320 L140 410 V640 L0 740" stroke="url(#lineFade)" stroke-width="1" />
+    <path d="M230 145 L335 40 H1105 L1210 145" stroke="url(#lineFade)" stroke-width="1" />
+    <path d="M0 190 L130 290 H230" stroke="url(#lineFade)" stroke-width="1" />
+    <path d="M140 640 L245 745 V940" stroke="url(#lineFade)" stroke-width="1" />
+
+    <!-- Right framing lines -->
+    <path d="M1210 0 V320 L1300 410 V640 L1440 740" stroke="url(#lineFade)" stroke-width="1" />
+    <path d="M1440 190 L1310 290 H1210" stroke="url(#lineFade)" stroke-width="1" />
+    <path d="M1300 640 L1195 745 V940" stroke="url(#lineFade)" stroke-width="1" />
+
+    <!-- Bottom corner subtle lines -->
+    <path d="M0 980 L180 860 L290 960" stroke="url(#lineFade)" stroke-width="1" />
+    <path d="M1440 980 L1260 860 L1150 960" stroke="url(#lineFade)" stroke-width="1" />
+  </svg>
+</div>

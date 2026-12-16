@@ -1,0 +1,101 @@
+---
+// Floating 50% circular dial (bottom-left) and 98 circular badge (top-right)
+const ticks50 = Array.from({ length: 36 }, (_, i) => i);
+const ticks98 = Array.from({ length: 40 }, (_, i) => i);
+---
+
+<!-- Bottom-Left 50% Interactive Dial -->
+<button
+  type="button"
+  id="dial-progress-btn"
+  aria-label="Adjust component preview opacity dial (currently 50%)"
+  title="Click to cycle progress dial"
+  class="group absolute -bottom-11 -left-8 z-30 hidden h-[132px] w-[132px] cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:flex lg:-left-11"
+>
+  <!-- Outer radial tick ring -->
+  <svg viewBox="0 0 140 140" class="absolute inset-0 h-full w-full" aria-hidden="true">
+    <g transform="translate(70, 70)">
+      {ticks50.map((i) => {
+        const angle = i * 10 - 90;
+        const isActive = i >= 12 && i <= 25;
+        return (
+          <line
+            x1="0"
+            y1="-60"
+            x2="0"
+            y2={i % 3 === 0 ? '-67' : '-64'}
+            transform={`rotate(${angle})`}
+            stroke={isActive ? '#38BDF8' : 'rgba(148, 163, 184, 0.35)'}
+            stroke-width={isActive ? '1.8' : '1.1'}
+            stroke-linecap="round"
+            class="dial-tick transition-colors duration-200"
+            data-tick-index={i}
+          />
+        );
+      })}
+    </g>
+    <!-- Glowing active arc -->
+    <circle
+      cx="70"
+      cy="70"
+      r="53"
+      fill="none"
+      stroke="url(#dialArcGrad)"
+      stroke-width="2"
+      stroke-dasharray="115 240"
+      stroke-dashoffset="-25"
+      stroke-linecap="round"
+      opacity="0.85"
+    />
+    <defs>
+      <linearGradient id="dialArcGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#60A5FA" />
+        <stop offset="100%" stop-color="#22D3EE" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Inner Glass Bezel -->
+  <div class="dial-glass relative flex h-[96px] w-[96px] items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-[1.03]">
+    <div class="flex h-[76px] w-[76px] items-center justify-center rounded-full border border-white/15 bg-gradient-to-b from-white/[0.08] to-transparent">
+      <span id="dial-progress-value" class="font-display text-[22px] font-semibold tracking-tight text-white tabular-nums">
+        50%
+      </span>
+    </div>
+    <!-- Bottom pointer notch -->
+    <span
+      class="absolute -bottom-1.5 h-3 w-3 rotate-45 rounded-[2px] border border-sky-300/60 bg-slate-600/90 shadow-[0_0_10px_rgba(56,189,248,0.65)]"
+      aria-hidden="true"
+    ></span>
+  </div>
+</button>
+
+<!-- Top-Right 98 Floating Score Badge -->
+<div
+  class="pointer-events-none absolute top-[170px] -right-6 z-30 hidden h-[118px] w-[118px] items-center justify-center rounded-full sm:flex lg:-right-8"
+  aria-label="Design quality score 98"
+>
+  <svg viewBox="0 0 120 120" class="absolute inset-0 h-full w-full" aria-hidden="true">
+    <g transform="translate(60, 60)">
+      {ticks98.map((i) => (
+        <line
+          x1="0"
+          y1="-52"
+          x2="0"
+          y2="-56"
+          transform={`rotate(${i * 9})`}
+          stroke="rgba(226, 232, 240, 0.28)"
+          stroke-width="1"
+        />
+      ))}
+    </g>
+  </svg>
+
+  <div class="dial-glass flex h-[102px] w-[102px] items-center justify-center rounded-full">
+    <div class="flex h-[82px] w-[82px] items-center justify-center rounded-full border border-white/20 bg-gradient-to-b from-white/[0.1] to-white/[0.02]">
+      <span class="font-display text-[36px] leading-none font-semibold tracking-tight text-white tabular-nums">
+        98
+      </span>
+    </div>
+  </div>
+</div>

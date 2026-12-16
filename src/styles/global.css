@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --card-radius: 10px;
+}
+
+html,
+body {
+  background-color: #03040a;
+  color: #f8fafc;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-sans);
+}
+
+/* Two-tone metallic headline matching Figma reference */
+.headline-bright {
+  background: linear-gradient(180deg, #ffffff 0%, #d8e1f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.headline-muted {
+  background: linear-gradient(180deg, #8b96ab 0%, #4b5568 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle glass starfield speckle texture */
+.glass-speckles {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.18) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(147, 197, 253, 0.14) 0.6px, transparent 0.6px);
+  background-size: 38px 38px, 54px 54px;
+  background-position: 0 0, 19px 23px;
+}
+
+/* Main dashboard shell */
+.stellar-window {
+  background: linear-gradient(180deg, rgba(21, 27, 49, 0.74) 0%, rgba(9, 12, 26, 0.88) 100%);
+  box-shadow:
+    0 32px 90px -20px rgba(0, 0, 0, 0.85),
+    0 0 80px -24px rgba(59, 130, 246, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Dynamic surface styles controlled by Glass / Outline / Flat segmented tabs */
+.ui-card {
+  border-radius: var(--card-radius);
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-surface="glass"] .ui-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+[data-surface="outline"] .ui-card {
+  background: rgba(8, 11, 24, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+  backdrop-filter: blur(4px);
+}
+
+[data-surface="flat"] .ui-card {
+  background: #12172b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+  backdrop-filter: none;
+}
+
+/* Mobbin light-mode override when toggled */
+.ui-card.mobbin-light {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+/* Primary metallic glass CTA button */
+.cta-glass-btn {
+  background: linear-gradient(180deg, rgba(148, 163, 184, 0.22) 0%, rgba(51, 65, 85, 0.18) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 10px 30px -10px rgba(30, 58, 138, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-glass-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.38);
+  background: linear-gradient(180deg, rgba(148, 163, 184, 0.3) 0%, rgba(51, 65, 85, 0.24) 100%);
+}
+
+/* Floating Modular Design Systems glass card */
+.modular-glass-card {
+  background: linear-gradient(160deg, rgba(35, 43, 72, 0.72) 0%, rgba(16, 20, 38, 0.84) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 30px 70px -12px rgba(0, 0, 0, 0.85),
+    0 0 40px -10px rgba(59, 130, 246, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(22px);
+}
+
+/* Circular dial outer metal bezel */
+.dial-glass {
+  background: radial-gradient(circle at 30% 25%, rgba(62, 74, 108, 0.52) 0%, rgba(11, 15, 30, 0.88) 70%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.9),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+}
+
+/* Active sidebar item gradient */
+.sidebar-item-active {
+  background: linear-gradient(90deg, rgba(64, 105, 214, 0.48) 0%, rgba(36, 56, 122, 0.22) 70%, transparent 100%);
+  border: 1px solid rgba(125, 166, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-card,
+  .cta-glass-btn {
+    transition: none;
+  }
+}

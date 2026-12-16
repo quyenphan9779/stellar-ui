@@ -1,0 +1,70 @@
+---
+// Center floating frosted glass overlay card: "Modular Design Systems"
+---
+
+<div
+  id="modular-overlay-card"
+  class="modular-glass-card glass-speckles relative z-20 mx-auto mt-6 w-full max-w-[300px] rounded-[24px] p-5 text-left transition-all duration-300 lg:absolute lg:top-[305px] lg:left-1/2 lg:mt-0 lg:-translate-x-1/2"
+>
+  <!-- Mini frosted flight card preview inside modal -->
+  <div class="rounded-[16px] border border-white/20 bg-white/[0.07] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-md">
+    <div class="grid grid-cols-2 gap-3 text-[10px]">
+      <div class="border-r border-white/10 pr-2">
+        <div class="font-display text-[11px] font-semibold text-white tabular-nums">CA $950</div>
+        <div class="mt-0.5 leading-tight text-slate-300/80">Roundtrip per passenger</div>
+        <div class="mt-2 flex items-center gap-1.5">
+          <span class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-rose-600 text-[7px] font-bold text-white">
+            🍁
+          </span>
+          <span class="text-[9.5px] font-medium text-slate-200">Air Canada</span>
+        </div>
+      </div>
+      <div class="pl-0.5">
+        <div class="font-display text-[10.5px] font-semibold leading-tight text-white tabular-nums">
+          1:15 PM - 4:50 AM
+        </div>
+        <div class="mt-1 leading-tight text-slate-300/80">Montreal (YUL) - Tokyo (NRT)</div>
+        <div class="mt-1 text-[9px] text-slate-400 tabular-nums">13:35 Nonstop</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <h2 class="mt-5 font-display text-[18px] leading-snug font-semibold tracking-[-0.015em]">
+    <span class="text-white">Modular</span>
+    <span class="text-slate-400"> Design Systems</span>
+  </h2>
+
+  <!-- Description -->
+  <p class="mt-2.5 text-[13px] leading-[1.55] text-slate-300/85">
+    Explore the art of building scalable, cohesive design systems that streamline UI development and enhance team collaboration.
+  </p>
+
+  <!-- Bottom Action -->
+  <div class="mt-6 flex items-center justify-between gap-3">
+    <button
+      type="button"
+      id="btn-start-course"
+      class="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-4 py-1.5 text-[12px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-200 hover:border-white/45 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 whitespace-nowrap shrink-0"
+    >
+      <span>Start course</span>
+      <svg
+        class="h-3.5 w-3.5 text-slate-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      id="btn-toggle-modular"
+      class="cursor-pointer rounded-full px-2 py-1 text-[11px] text-slate-400 transition-colors hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 lg:inline-flex hidden"
+      title="Minimize overlay to inspect cards behind"
+    >
+      Hide
+    </button>
+  </div>
+</div>

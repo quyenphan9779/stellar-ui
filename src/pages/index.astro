@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BackgroundGrid from '../components/BackgroundGrid.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroHeader from '../components/HeroHeader.astro';
+import StellarDashboard from '../components/StellarDashboard.astro';
+import TrustedGlobeSection from '../components/TrustedGlobeSection.astro';
+import SkyscapeShowcaseSection from '../components/SkyscapeShowcaseSection.astro';
+import Footer from '../components/Footer.astro';
+import ActionModals from '../components/ActionModals.astro';
+---
+
+<Layout
+  title="Stellar UI | Interfaces built to move at your speed"
+  description="Explore a thoughtful library of interface components, templates, and design systems for modern digital products."
+>
+  <div class="relative min-h-screen overflow-x-hidden">
+    <BackgroundGrid />
+    <Navbar />
+    <main id="main-content" class="relative">
+      <HeroHeader />
+      <StellarDashboard />
+      <TrustedGlobeSection />
+      <SkyscapeShowcaseSection />
+    </main>
+    <Footer />
+    <ActionModals />
+    <div id="ui-toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 left-1/2 z-[100] -translate-x-1/2 translate-y-2 rounded-full border border-white/15 bg-[#17182b]/95 px-4 py-2 text-sm text-white opacity-0 shadow-xl backdrop-blur-xl transition duration-200"></div>
+  </div>
+
+  <script src="../scripts/landing.ts"></script>
+</Layout>

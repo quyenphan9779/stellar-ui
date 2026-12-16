@@ -1,0 +1,206 @@
+---
+// Procedural 3D spherical dot-matrix globe generated at build time in Astro frontmatter
+interface GlobeDot {
+  cx: number;
+  cy: number;
+  r: number;
+  opacity: number;
+}
+
+const globeDots: GlobeDot[] = [];
+const latSteps = 22;
+const lonSteps = 44;
+const R = 248;
+const center = 260;
+
+for (let i = 1; i < latSteps; i++) {
+  const phi = (i / latSteps) * Math.PI; // 0 to PI
+  const sinPhi = Math.sin(phi);
+  const cosPhi = Math.cos(phi);
+  const ringCount = Math.max(8, Math.round(lonSteps * sinPhi));
+
+  for (let j = 0; j < ringCount; j++) {
+    const theta = (j / ringCount) * Math.PI * 2;
+    const x = sinPhi * Math.cos(theta);
+    const y = cosPhi;
+    const z = sinPhi * Math.sin(theta);
+
+    // Front hemisphere + subtle limb dots
+    if (z > -0.15) {
+      // Pseudo-continent density modulation so dots form subtle organic clusters like Earth
+      const cluster =
+        Math.sin(x * 4.2 + 0.8) * Math.cos(y * 3.6 - 0.4) +
+        Math.sin((x + y) * 5.5) * 0.45;
+      const isLand = cluster > -0.15;
+      const depth = (z + 0.15) / 1.15;
+
+      globeDots.push({
+        cx: Number((center + x * R).toFixed(1)),
+        cy: Number((center - y * R).toFixed(1)),
+        r: isLand ? Number((0.95 + depth * 1.15).toFixed(2)) : Number((0.65 + depth * 0.45).toFixed(2)),
+        opacity: isLand
+          ? Number((0.18 + depth * 0.46).toFixed(2))
+          : Number((0.05 + depth * 0.1).toFixed(2)),
+      });
+    }
+  }
+}
+---
+
+<section id="trusted-teams" class="relative z-10 mx-auto max-w-[1100px] px-4 pt-16 pb-24 text-center sm:px-8 sm:pt-24 sm:pb-32">
+  <!-- Two-Tone Headline flanking the upper arc of the globe -->
+  <div class="relative z-20 mx-auto max-w-[660px]">
+    <h2 class="font-display text-[clamp(2rem,4.6vw,3.35rem)] leading-[1.12] font-semibold tracking-[-0.03em]">
+      <span class="block">
+        <span class="headline-bright">Used</span>
+        <span class="headline-muted"> by top teams</span>
+      </span>
+      <span class="mt-1 flex flex-wrap items-center justify-center gap-x-4 sm:justify-between sm:px-2">
+        <span class="headline-bright">across</span>
+        <span class="headline-muted">the globe</span>
+      </span>
+    </h2>
+  </div>
+
+  <!-- 3D Dotted Indigo Globe + Hexagonal Glass Brand Cluster -->
+  <div class="relative mx-auto -mt-8 flex h-[430px] w-full max-w-[540px] items-center justify-center sm:-mt-12 sm:h-[520px]">
+    <!-- Atmospheric Violet / Indigo Sphere Glow -->
+    <div
+      class="pointer-events-none absolute inset-4 rounded-full"
+      style="background: radial-gradient(circle at 50% 42%, rgba(88, 72, 185, 0.44) 0%, rgba(30, 44, 120, 0.34) 45%, rgba(6, 9, 24, 0.85) 74%, transparent 100%); box-shadow: inset 0 18px 60px rgba(129, 140, 248, 0.22);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Dotted Latitude / Continent Sphere SVG -->
+    <svg
+      viewBox="0 0 520 520"
+      class="pointer-events-none absolute inset-0 h-full w-full"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="globeFadeMask" cx="50%" cy="46%" r="50%">
+          <stop offset="0%" stop-color="white" stop-opacity="1" />
+          <stop offset="72%" stop-color="white" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="white" stop-opacity="0.05" />
+        </radialGradient>
+        <mask id="sphereMask">
+          <circle cx="260" cy="260" r="250" fill="url(#globeFadeMask)" />
+        </mask>
+      </defs>
+
+      <!-- Subtle top rim highlight -->
+      <path
+        d="M 55 180 A 248 248 0 0 1 465 180"
+        fill="none"
+        stroke="rgba(165, 180, 252, 0.28)"
+        stroke-width="1.2"
+      />
+
+      <g mask="url(#sphereMask)">
+        {globeDots.map((d) => (
+          <circle cx={d.cx} cy={d.cy} r={d.r} fill="#A5B4FC" opacity={d.opacity} />
+        ))}
+      </g>
+    </svg>
+
+    <!-- Honeycomb Glass Brand Logos -->
+    <div class="relative z-10 flex flex-col items-center justify-center scale-[0.82] sm:scale-100">
+      <!-- Row 1: VISA + X -->
+      <div class="flex items-center gap-3">
+        <div class="hex-tile group" title="Visa">
+          <svg class="h-6 w-14 text-white/90 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 72 24" fill="none" aria-label="Visa">
+            <text x="50%" y="18" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-weight="800" font-size="19" letter-spacing="-0.5">
+              VISA
+            </text>
+          </svg>
+        </div>
+
+        <div class="hex-tile group" title="X">
+          <svg class="h-7 w-7 text-white/90 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 24 24" fill="none" aria-label="X">
+            <path d="M18.2 3H21L14.2 10.7L22 21H15.8L11 14.7L5.5 21H2.7L9.9 12.8L2.4 3H8.7L13 8.8L18.2 3ZM17.1 19.2H18.7L7.5 4.7H5.8L17.1 19.2Z" stroke="currentColor" stroke-width="1.15" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Row 2: Square + Uber + Google -->
+      <div class="-mt-6 flex items-center gap-3">
+        <div class="hex-tile group" title="Square">
+          <div class="flex items-center gap-1.5 text-white/90 transition-transform duration-200 group-hover:scale-105">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="14" height="14" rx="3.2" stroke="currentColor" stroke-width="2" />
+              <rect x="6.5" y="6.5" width="5" height="5" rx="1" fill="currentColor" />
+            </svg>
+            <span class="font-display text-[13.5px] font-semibold tracking-tight">Square</span>
+          </div>
+        </div>
+
+        <div class="hex-tile hex-tile-bright group" title="Uber">
+          <span class="font-display text-[20px] font-semibold tracking-tight text-white transition-transform duration-200 group-hover:scale-105">
+            Uber
+          </span>
+        </div>
+
+        <div class="hex-tile group" title="Google">
+          <span class="font-display text-[17.5px] font-medium tracking-tight text-white/90 transition-transform duration-200 group-hover:scale-105">
+            Google
+          </span>
+        </div>
+      </div>
+
+      <!-- Row 3: Vercel + Apple -->
+      <div class="-mt-6 flex items-center gap-3">
+        <div class="flex h-[112px] w-[104px] items-center justify-center transition-transform duration-200 hover:scale-105" title="Vercel">
+          <div class="flex items-center gap-1.5 text-white/95">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+              <path d="M8 0.5L15.5 13.5H0.5L8 0.5Z" />
+            </svg>
+            <span class="font-display text-[14.5px] font-semibold tracking-tight">Vercel</span>
+          </div>
+        </div>
+
+        <div class="hex-tile group" title="Apple">
+          <svg class="h-7 w-7 text-white/90 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-label="Apple">
+            <path d="M16.36 12.87C16.34 10.67 18.16 9.6 18.24 9.55C17.21 8.05 15.62 7.84 15.06 7.82C13.72 7.68 12.42 8.62 11.74 8.62C11.05 8.62 10.01 7.84 8.89 7.86C7.45 7.88 6.11 8.71 5.37 10.01C3.85 12.64 4.98 16.51 6.45 18.63C7.17 19.67 8.02 20.84 9.13 20.8C10.21 20.75 10.62 20.1 11.93 20.1C13.23 20.1 13.61 20.8 14.74 20.77C15.9 20.75 16.63 19.72 17.34 18.67C18.17 17.46 18.51 16.28 18.53 16.22C18.5 16.2 16.39 15.39 16.36 12.87ZM14.18 6.4C14.78 5.67 15.19 4.66 15.08 3.64C14.21 3.68 13.13 4.22 12.51 4.95C11.96 5.58 11.47 6.62 11.6 7.61C12.57 7.69 13.57 7.12 14.18 6.4Z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hex-tile {
+    position: relative;
+    display: flex;
+    height: 112px;
+    width: 104px;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+    backdrop-filter: blur(14px);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background 200ms ease;
+  }
+
+  .hex-tile::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: linear-gradient(180deg, rgba(24, 30, 62, 0.72) 0%, rgba(12, 16, 36, 0.85) 100%);
+    z-index: -1;
+  }
+
+  .hex-tile:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%);
+  }
+
+  .hex-tile-bright {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(148, 163, 184, 0.07) 100%);
+  }
+
+  .hex-tile-bright::before {
+    background: linear-gradient(180deg, rgba(58, 68, 108, 0.65) 0%, rgba(20, 26, 52, 0.82) 100%);
+  }
+</style>
